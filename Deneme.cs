@@ -82,7 +82,11 @@ partial class DockWindow
         KabukHaberi(12, new IntPtr(10 << 16)); await Task.Delay(400); Not("deger degismeden tus: " + bar()); await Task.Delay(2400);
         int p0 = ParlaklikIzci.Oku(); Not("parlaklik=" + p0); if (p0 >= 0) { Parlaklik(p0 > 60 ? p0 - 20 : p0 + 20); await Task.Delay(900); Not("parlaklik: " + bar()); cekG("bar-parlaklik.png"); Parlaklik(p0); await Task.Delay(1200); Not("parlaklik geri=" + (ParlaklikIzci.Oku() == p0)); }
         ayar.ada = false; Degisti(); Not("ada kapatildi=" + (ada == null)); ayar.ada = true; ayar.windowsBariGizle = false; Degisti(); await Task.Delay(800); Not("ada yeniden acildi=" + (ada != null && ada.IsVisible) + " windows bari geri=" + !File.Exists(System.IO.Path.Combine(dir, "windows-bari-eski.txt")));
-        AyarAc().Ac(L.T("Ada ve barlar")); await Task.Delay(500); Resimle((FrameworkElement)ayarPenceresi.Content, on + "ayar.png"); ayarPenceresi.Close();
+        AyarAc().Ac(L.T("Ada ve barlar")); await Task.Delay(500); Resimle((FrameworkElement)ayarPenceresi.Content, on + "ayar.png");
+        // README icin: ayar sayfalarinin ekrandan gercek goruntusu (gecis animasyonu bitsin diye beklenir)
+        ayarPenceresi.Topmost = true; ayarPenceresi.Activate(); var dpi = PresentationSource.FromVisual(ayarPenceresi).CompositionTarget.TransformToDevice.M11;
+        foreach (var s in new[] { "Görünüm", "Ada ve barlar", "Sistem" }) { ayarPenceresi.Ac(L.T(s)); await Task.Delay(1500); Ekran(on + "ekran-ayar-" + s.Split(' ')[0] + ".png", ayarPenceresi.Left * dpi, ayarPenceresi.Top * dpi, ayarPenceresi.ActualWidth * dpi, ayarPenceresi.ActualHeight * dpi); }
+        ayarPenceresi.Close();
     }
     static void Parlaklik(int v) { using (var a = new System.Management.ManagementObjectSearcher(@"root\wmi", "SELECT * FROM WmiMonitorBrightnessMethods WHERE Active=TRUE")) foreach (System.Management.ManagementObject m in a.Get()) m.InvokeMethod("WmiSetBrightness", new object[] { 0u, (byte)v }); }
     async Task DeneAyar(string on)

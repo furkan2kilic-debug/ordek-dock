@@ -32,7 +32,15 @@
     <td align="center"><img src="docs/island-calendar.png" alt="Calendar panel"><br><sub>Island – calendar</sub></td>
     <td align="center"><img src="docs/dock.png" alt="Dock"><br><sub>The dock</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/volume-bar.png" alt="Volume bar"><br><sub>Volume bar in the dock's theme</sub></td>
+  </tr>
 </table>
+
+<p align="center">
+  <img src="docs/settings.png" width="720" alt="Settings window"><br>
+  <sub>Settings</sub>
+</p>
 
 ## Features
 
@@ -68,7 +76,11 @@
 
 ## Install
 
-There is no prebuilt release yet. Build it from source (below): it takes a few seconds and needs nothing besides Windows.
+1. Download **`OrdekDock-v2.0.0-win-x64.zip`** from the [latest release](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest).
+2. Extract it to a folder of your choice (for example `Documents\Ordek Dock`). Settings are saved in that folder.
+3. Run `OrdekDock.exe`. On first run the dock pins the browsers it finds; add more apps by dragging shortcuts onto it.
+
+Requires Windows 10 or 11 (.NET Framework 4.8 is already part of Windows). The exe isn't code-signed, so Windows SmartScreen may warn on first run: click **More info → Run anyway**.
 
 To start with Windows, right-click the dock and tick **Start when the computer starts**.
 

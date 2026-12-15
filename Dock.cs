@@ -297,16 +297,25 @@ partial class DockWindow : Window
     string ConfigPath { get { return Path.Combine(dir, "dock.json"); } }
     void Load()
     {
-        try { items = File.Exists(ConfigPath) ? json.Deserialize<List<Item>>(File.ReadAllText(ConfigPath, Encoding.UTF8)) ?? new List<Item>() : new List<Item>(); } // ilk calistirma: bos dock
+        try { items = File.Exists(ConfigPath) ? json.Deserialize<List<Item>>(File.ReadAllText(ConfigPath, Encoding.UTF8)) ?? new List<Item>() : Varsayilan(); } // ilk calistirma: hazir birkac simge
         catch (Exception e) { MessageBox.Show(L.T("dock.json okunamadı: ") + e.Message, "Ördek Dock"); Environment.Exit(1); }
         Esle();
+    }
+    // dock.json yoksa (yeni kurulum): bilgisayarda bulunan tarayicilar
+    static List<Item> Varsayilan()
+    {
+        var l = new List<Item>(); // Dosya Gezgini acikken zaten acik pencere olarak gorunur
+        var pf = new[] { Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) };
+        foreach (var t in new[] { new[] { "Microsoft Edge", @"Microsoft\Edge\Application\msedge.exe" }, new[] { "Google Chrome", @"Google\Chrome\Application\chrome.exe" }, new[] { "Firefox", @"Mozilla Firefox\firefox.exe" } })
+            foreach (var k in pf) { var y = Path.Combine(k, t[1]); if (File.Exists(y)) { l.Add(new Item { name = t[0], cmd = y }); break; } }
+        return l;
     }
     void Save()
     {
         try
         {
             var tmp = ConfigPath + ".yeni"; File.WriteAllText(tmp, json.Serialize(items).Replace("},{", "},\r\n{"), new UTF8Encoding(false));
-            File.Replace(tmp, ConfigPath, ConfigPath + ".yedek");
+            if (File.Exists(ConfigPath)) File.Replace(tmp, ConfigPath, ConfigPath + ".yedek"); else File.Move(tmp, ConfigPath); // ilk kayitta hedef dosya yok
         }
         catch (Exception e) { MessageBox.Show(L.T("Kaydedilemedi: ") + e.Message, "Ördek Dock"); }
         dizilim = null; Esle();

@@ -32,7 +32,15 @@
     <td align="center"><img src="docs/island-calendar.png" alt="Takvim paneli"><br><sub>Ada – takvim</sub></td>
     <td align="center"><img src="docs/dock.png" alt="Dock"><br><sub>Dock</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/volume-bar.png" alt="Ses çubuğu"><br><sub>Dock'un temasında ses çubuğu</sub></td>
+  </tr>
 </table>
+
+<p align="center">
+  <img src="docs/settings.png" width="720" alt="Ayarlar penceresi"><br>
+  <sub>Ayarlar</sub>
+</p>
 
 <sub>Görüntüler programın İngilizce arayüzünden alındı; Türkçe arayüz aynı düzende.</sub>
 
@@ -70,7 +78,11 @@
 
 ## Kurulum
 
-Henüz hazır bir sürüm yayımlanmadı. Aşağıdaki adımlarla kaynaktan derleyebilirsin: birkaç saniye sürer ve Windows dışında hiçbir şey gerektirmez.
+1. [Son sürümden](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest) **`OrdekDock-v2.0.0-win-x64.zip`** dosyasını indir.
+2. İstediğin bir klasöre çıkar (örneğin `Belgeler\Ordek Dock`). Ayarlar bu klasöre kaydedilir.
+3. `OrdekDock.exe`'yi çalıştır. İlk açılışta dock, bilgisayarda bulduğu tarayıcıları sabitler; başka uygulamaları kısayollarını üstüne sürükleyerek ekleyebilirsin.
+
+Windows 10 ya da 11 gerekir (.NET Framework 4.8 Windows'ta zaten var). Exe dijital olarak imzalı olmadığı için Windows SmartScreen ilk açılışta uyarabilir: **Ek bilgi → Yine de çalıştır**'a tıkla.
 
 Windows açılınca başlaması için dock'a sağ tıkla ve **Bilgisayar açılınca başlat**'ı işaretle.
 
