@@ -23,6 +23,11 @@
 
 ## Screenshots
 
+<p align="center">
+  <img src="docs/dock-autohide.gif" width="880" alt="A maximized window covers the dock: the dock slides away, a thin line stays, and the mouse at the bottom edge brings it back"><br>
+  <sub>Maximized windows reach the bottom of the screen; the dock steps aside and leaves a thin line</sub>
+</p>
+
 <table>
   <tr>
     <td align="center"><img src="docs/island-music.png" alt="Music panel"><br><sub>Island – now playing</sub></td>
@@ -49,6 +54,7 @@
 - Icon magnification on hover with spring animations, drag to reorder
 - Live window previews (DWM thumbnails)
 - Auto-hide; always hidden in full-screen games
+- Maximized windows reach the bottom of the screen: the dock slides away and leaves a thin line; move the mouse to the bottom edge to bring it back
 - Color, opacity, size, corner radius and border settings, plus a full-width "taskbar" mode
 - Optionally hides the Windows taskbar, which comes back automatically when the dock closes
 

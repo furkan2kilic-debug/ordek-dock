@@ -23,6 +23,11 @@
 
 ## Ekran görüntüleri
 
+<p align="center">
+  <img src="docs/dock-autohide.gif" width="880" alt="Büyütülmüş pencere dock'u örtünce dock saklanır, ince bir çizgi kalır, fare alta gidince geri gelir"><br>
+  <sub>Büyütülmüş pencereler ekranın en altına uzanır; dock kenara çekilip ince bir çizgi bırakır</sub>
+</p>
+
 <table>
   <tr>
     <td align="center"><img src="docs/island-music.png" alt="Müzik paneli"><br><sub>Ada – çalan şarkı</sub></td>
@@ -51,6 +56,7 @@
 - Üstüne gelince yaylı animasyonla büyüyen simgeler, sürükleyerek sıralama
 - Canlı pencere önizlemeleri (DWM küçük resimleri)
 - Otomatik gizleme; tam ekran oyunlarda her zaman gizli
+- Büyütülmüş pencereler ekranın en altına kadar uzanır: dock kenara çekilip ince bir çizgi bırakır, fareyi ekranın altına götürünce geri gelir
 - Renk, saydamlık, boyut, köşe yuvarlaklığı ve kenarlık ayarları, ekranı boydan boya kaplayan "görev çubuğu" modu
 - İstersen Windows görev çubuğunu gizler; dock kapanınca kendiliğinden geri gelir
 
