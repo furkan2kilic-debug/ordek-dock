@@ -76,7 +76,7 @@
 
 ## Install
 
-1. Download **`OrdekDock-v2.0.0-win-x64.zip`** from the [latest release](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest).
+1. Download **`OrdekDock-v2.0.1-win-x64.zip`** from the [latest release](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest).
 2. Extract it to a folder of your choice (for example `Documents\Ordek Dock`). Settings are saved in that folder.
 3. Run `OrdekDock.exe`. On first run the dock pins the browsers it finds; add more apps by dragging shortcuts onto it.
 

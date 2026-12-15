@@ -78,7 +78,7 @@
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest) **`OrdekDock-v2.0.0-win-x64.zip`** dosyasını indir.
+1. [Son sürümden](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest) **`OrdekDock-v2.0.1-win-x64.zip`** dosyasını indir.
 2. İstediğin bir klasöre çıkar (örneğin `Belgeler\Ordek Dock`). Ayarlar bu klasöre kaydedilir.
 3. `OrdekDock.exe`'yi çalıştır. İlk açılışta dock, bilgisayarda bulduğu tarayıcıları sabitler; başka uygulamaları kısayollarını üstüne sürükleyerek ekleyebilirsin.
 
