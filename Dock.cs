@@ -1,4 +1,4 @@
-﻿// Ördek Dock: ekranin altinda duran kisayol ve acik pencere cubugu (Pencereler.cs, Ayarlar.cs)
+// Ördek Dock: ekranin altinda duran kisayol ve acik pencere cubugu (Pencereler.cs, Ayarlar.cs)
 // Derleme: derle.ps1
 using System;
 using System.Collections.Generic;
@@ -129,6 +129,27 @@ partial class DockWindow : Window
     static string KeepFile { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "gorev-cubugu-goster.txt"); } }
     bool barHidden; uint taskbarCreated;
     static IntPtr Tray() { return Native.FindWindow("Shell_TrayWnd", null); }
+    // Gorunmez gorev cubugu yine de ekranin altinda yer ayirir (buyutulmus pencerelerin altinda bosluk kalir).
+    // Dock acikken cubuk Windows'un kendi "otomatik gizle" durumuna alinir: pencereler ekranin en altina kadar uzanir. Kapaninca eski durum geri gelir.
+    [StructLayout(LayoutKind.Sequential)] struct APPBARDATA { public int cbSize; public IntPtr hWnd; public uint uCallbackMessage, uEdge; public Native.RECT rc; public IntPtr lParam; }
+    [DllImport("shell32.dll")] static extern UIntPtr SHAppBarMessage(uint msg, ref APPBARDATA d);
+    [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr h);
+    static string OtoGizleFile { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "gorev-cubugu-otogizle.txt"); } }
+    static int CubukDurumu() { var d = new APPBARDATA { cbSize = Marshal.SizeOf(typeof(APPBARDATA)), hWnd = Tray() }; return (int)SHAppBarMessage(4, ref d).ToUInt32(); } // ABM_GETSTATE
+    static void CubukDurumuYaz(int s) { var d = new APPBARDATA { cbSize = Marshal.SizeOf(typeof(APPBARDATA)), hWnd = Tray(), lParam = (IntPtr)s }; SHAppBarMessage(10, ref d); } // ABM_SETSTATE
+    static void CubukOtoGizle()
+    {
+        try
+        {
+            int s = CubukDurumu(); if (!File.Exists(OtoGizleFile)) File.WriteAllText(OtoGizleFile, s.ToString());
+            if ((s & 1) == 0) CubukDurumuYaz(s | 1); // ABS_AUTOHIDE
+        }
+        catch (Exception) { }
+    }
+    static void CubukOtoGizleGeriAl()
+    {
+        try { int s; if (File.Exists(OtoGizleFile) && int.TryParse(File.ReadAllText(OtoGizleFile), out s)) CubukDurumuYaz(s); File.Delete(OtoGizleFile); } catch (Exception) { }
+    }
     // Cubuk kapatilmaz, gorunmez ve tiklanmaz yapilir: gizli simgeler menusu ve pencereler icin ayrilan yer calismaya devam eder
     static void Invisible(IntPtr t)
     {
@@ -139,10 +160,11 @@ partial class DockWindow : Window
     {
         var t = Tray(); if (t == IntPtr.Zero) return;
         if (!File.Exists(StateFile)) File.WriteAllText(StateFile, Native.GetWindowLong(t, -20).ToString());
-        Invisible(t); barHidden = true; Place();
+        Invisible(t); CubukOtoGizle(); barHidden = true; Place();
     }
     public static void RestoreTaskbar()
     {
+        CubukOtoGizleGeriAl();
         if (!File.Exists(StateFile)) return;
         int old; var t = Tray();
         if (t != IntPtr.Zero && int.TryParse(File.ReadAllText(StateFile), out old)) { Native.SetLayeredWindowAttributes(t, 0, 255, 2); Native.SetWindowLong(t, -20, old); }
@@ -170,7 +192,10 @@ partial class DockWindow : Window
         labelText = T(12, "#FFFFFF", FontWeights.Normal);
         label = new Border { Child = labelText, Background = B("#D9000000"), CornerRadius = new CornerRadius(6), Padding = new Thickness(10, 4, 10, 5), Visibility = Visibility.Hidden };
         overlay = new Canvas { IsHitTestVisible = false }; overlay.Children.Add(label);
-        var root = new Grid(); root.Children.Add(bar); root.Children.Add(row); root.Children.Add(overlay); root.RenderTransform = kokKay; Content = root;
+        var root = new Grid(); root.Children.Add(bar); root.Children.Add(row); root.Children.Add(overlay); root.RenderTransform = kokKay;
+        // dock gizliyken altta ortada duran ince cizgi (adanin seridi gibi); fareyi ekranin altina goturunce dock cikar
+        seritK = new Border { Width = 120, Height = 5, CornerRadius = new CornerRadius(2.5), Background = B("#D8EDEDF2"), BorderBrush = B("#50000000"), BorderThickness = new Thickness(0.6), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, 3), Opacity = 0, IsHitTestVisible = false };
+        Content = new Grid { Children = { root, seritK } };
 
         clock = T(14, "#FFFFFF", FontWeights.SemiBold); date = T(10, "#B8FFFFFF", FontWeights.Normal);
         weather = T(11, "#FFFFFF", FontWeights.SemiBold); temps = T(10, "#B8FFFFFF", FontWeights.Normal);
@@ -413,6 +438,12 @@ partial class DockWindow : Window
     }
 
     // ---------- kendiliginden gizlenme ----------
+    Border seritK; bool seritAcik;
+    void Serit(bool ac)
+    {
+        if (seritK == null || ac == seritAcik) return; seritAcik = ac;
+        seritK.BeginAnimation(OpacityProperty, new DoubleAnimation(ac ? 1 : 0, TimeSpan.FromMilliseconds(ac ? 260 : 120)) { BeginTime = TimeSpan.FromMilliseconds(ac ? 180 : 0) });
+    }
     void AutoHide()
     {
         if (hwnd == IntPtr.Zero) return; if (TrayFlyout() != IntPtr.Zero) traySeen = DateTime.Now; bool trayOn = (DateTime.Now - traySeen).TotalMilliseconds < 600;
@@ -427,13 +458,16 @@ partial class DockWindow : Window
             var cls = new StringBuilder(64); Native.GetClassName(f, cls, 64); var n = cls.ToString(); uint pid; Native.GetWindowThreadProcessId(f, out pid);
             if (n != "Progman" && n != "WorkerW" && n != "Shell_TrayWnd" && n != "Windows.UI.Core.CoreWindow" && !n.StartsWith("XamlExplorerHostIslandWindow") && n != "TopLevelWindowForOverflowXamlIsland" && pid != (uint)Process.GetCurrentProcess().Id)
             {
-                full = r.L <= 0 && r.T <= 0 && r.R >= sw - 1 && r.B >= sh - 1;
-                covered = !barHidden && r.L < mid + half && r.R > mid - half && r.T < bottom && r.B > top + 4;
+                full = r.L <= 0 && r.T <= 0 && r.R >= sw - 1 && r.B >= sh - 1 && !IsZoomed(f); // buyutulmus pencere oyun/video gibi tam ekran sayilmaz
+                bool ustunde = r.L < mid + half && r.R > mid - half && r.T < bottom && r.B > top + 4;
+                // gorev cubugu gizliyken pencereler ekranin en altina uzanir: buyutulmus pencere dock'u ortunce dock saklanir, altta cizgi kalir
+                covered = ustunde && (!barHidden || IsZoomed(f));
             }
         }
         tamEkran = full; bool inX = c.X > mid - half && c.X < mid + half;
         bool mouse = shown ? inX && c.Y > top - 10 && c.Y <= sh : inX && c.Y >= sh - 3 && c.Y <= sh; // gizliyken: fareyi ekranin en altina gotur
         bool want = menuOpen || trayOn || TepsiAcik || onizleme.IsVisible || (!full && (ayar.otoGizle ? mouse : !covered || mouse));
+        Serit(!want && !full); // pencere dock'un ustune gelince: altta ortada ince cizgi (oyun/video tam ekranda hic gorunmez)
         if (want == shown) return;
         shown = want;
         var root = (UIElement)Content; root.IsHitTestVisible = want;
