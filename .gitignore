@@ -1,0 +1,8 @@
+# derlenen dosyalar
+*.exe
+Dil.cs
+# kisisel ayarlar ve onbellek
+*.json
+simgeler/
+_orijinal/
+*-oncesi/

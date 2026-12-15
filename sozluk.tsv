@@ -1,0 +1,158 @@
+Pzt	Mon
+Sal	Tue
+Çar	Wed
+Per	Thu
+Cum	Fri
+Cmt	Sat
+Paz	Sun
+: tıkla aç/kapat, sağ tıkla ayarlar	: click to turn on/off, right-click for settings
+Bulunamadı	Not found
+Açık	On
+Kapalı	Off
+Şimdi çalıyor	Now playing
+Şarj aleti takıldı	Charger connected
+Pile geçildi	On battery
+Pil azaldı	Battery low
+Ses çıkışı değişti	Audio output changed
+Ayarlar kaydedilemedi: 	Settings could not be saved:
+Bu adla bir yer bulunamadı.	No place found with that name.
+Ayarlandı: 	Set:
+Hava durumu servisine ulaşılamadı.	Could not reach the weather service.
+Değiştirilemedi: 	Could not change:
+Görünüm	Appearance
+Davranış	Behavior
+Dock'ta görünenler	Shown in the dock
+Saat ve hava	Clock and weather
+Ada ve barlar	Island and bars
+Sistem	System
+Ördek Dock Ayarları	Ördek Dock Settings
+Renk ve saydamlık	Color and transparency
+Dock rengi	Dock color
+Opaklık	Opacity
+0 tamamen saydam, 100 düz renk	0 is fully transparent, 100 is solid
+Yazı rengi	Text color
+Beyaz	White
+Siyah	Black
+Açık uygulama işareti	Open app indicator
+Boyut ve şekil	Size and shape
+Simge boyutu	Icon size
+Dock'un yüksekliği de buna göre değişir	The dock's height follows this
+Köşe yuvarlaklığı	Corner radius
+Kenar çizgisi	Border line
+Ekranı boydan boya kapla	Span the full screen width
+Windows görev çubuğu gibi	Like the Windows taskbar
+Fare	Mouse
+Üstüne gelince simge kalkıp büyüsün	Lift and magnify icons on hover
+Büyüme miktarı	Magnification
+Uygulama adını göster	Show app name
+Pencere önizlemesi	Window preview
+Açık uygulamanın üstünde durunca pencereleri küçük resimle göster	Show window thumbnails when hovering an open app
+Gizlenme	Hiding
+Dock'u otomatik gizle	Auto-hide the dock
+Fareyi ekranın altına götürünce çıkar. Tam ekran oyunlarda her zaman gizlenir.	Appears when you move the mouse to the bottom edge. Always hidden in full-screen games.
+Uygulamalar	Apps
+Açık uygulamalar	Open apps
+Dock'ta simgesi olmayan açık pencereler de görünür (CMD, Dosya Gezgini, Chrome…)	Open windows without a dock icon are shown too (CMD, File Explorer, Chrome…)
+Uygulama ekle (+) düğmesi	Add app (+) button
+Dock'a uygulama ekle…	Add an app to the dock…
+Düğmeler	Buttons
+Başlat	Start
+Masaüstünü göster	Show desktop
+Wi-Fi, Bluetooth ve pil	Wi-Fi, Bluetooth and battery
+Oka (^) basınca gizli simgelerin altında çıkar	Appears under the hidden icons when you press the arrow (^)
+Gizli simgeler (^)	Hidden icons (^)
+Ses ve parlaklık	Volume and brightness
+Ayarlar (dişli)	Settings (gear)
+Kapalıyken ayarlar dock'a sağ tıklayınca açılır	When off, right-click the dock to open settings
+Saat	Clock
+Şarkı veya video oynarken saat dock'a insin	Move the clock to the dock while media plays
+Ada şarkıyı gösterirken saat ve tarih dock'ta görünür, durunca geri döner	While the island shows the song, the clock and date appear in the dock and return when it stops
+Saat ve tarih hep dock'ta	Always show clock and date in the dock
+24 saat biçimi	24-hour format
+Saniyeyi göster	Show seconds
+Hava durumu	Weather
+Şehri ayarla	Set city
+Aranıyor…	Searching…
+Sıcaklık	Temperature
+İşlemci ve ekran kartı sıcaklığı	CPU and GPU temperature
+Değerler PhoneBox'tan gelir	Values come from PhoneBox
+Dinamik ada	Dynamic island
+Dinamik adayı göster	Show the dynamic island
+Ekranın üst ortasında durur. Üstüne gelince büyür.	Sits at the top center of the screen and expands on hover.
+Tam boy pencerede küçülsün	Shrink over maximized windows
+Sekmeleri kapatmasın diye ince bir çizgi olur. Fareyi ekranın en üstüne götürünce açılır.	Becomes a thin line so it doesn't cover tabs. Opens when you move the mouse to the very top.
+Haber versin	Notifications
+Şarkı, şarj, pil ve ses çıkışı değişince kısa süre büyür	Briefly expands when the song, charging, battery or audio output changes
+Ses ve parlaklık barı	Volume and brightness bar
+Sağda göster	Show on the right
+Ses ya da parlaklık değişince dock temasında belirir	Appears in the dock's theme when volume or brightness changes
+Windows'un kendi barını gizle	Hide Windows' own bar
+Dock kapanınca geri gelir. Uçak modu gibi aynı yerde çıkan bildirimler de görünmeyebilir.	Comes back when the dock closes. Other pop-ups in the same spot, like airplane mode, may also be hidden.
+Bilgisayar açılınca başlat	Start with Windows
+Windows görev çubuğunu gizle	Hide the Windows taskbar
+Dock kapanınca görev çubuğu kendiliğinden geri gelir	The taskbar comes back automatically when the dock closes
+Duvar kağıdını telefona eşle	Sync wallpaper to phone
+Ördek Live Wallpaper'da seçtiğin duvar kağıdı telefondaki PhoneBox ekranına da gelir	The wallpaper you pick in Ördek Live Wallpaper also appears on the PhoneBox phone screen
+Ayarları sıfırla	Reset settings
+Renk, boyut ve diğer ayarlar ilk haline dönsün mü? Sabitlediğin uygulamalar silinmez.	Reset color, size and other settings to defaults? Your pinned apps are kept.
+Dock klasörünü aç	Open dock folder
+Dock'u kapat	Close the dock
+Özel…	Custom…
+Dock ayarları	Dock settings
+Ses	Volume
+Parlaklık	Brightness
+Hoparlör	Speaker
+Kulaklık	Headphones
+Wi-Fi, Bluetooth ve pil…	Wi-Fi, Bluetooth and battery…
+Kulaklık (yok)	Headphones (none)
+Windows'ta gizli simge yok.	There are no hidden icons in Windows.
+Gizli simgeler açılamadı: 	Hidden icons could not be opened:
+dock.json okunamadı: 	dock.json could not be read:
+Kaydedilemedi: 	Could not save:
+Dock'a eklenecek uygulamayı seç	Choose an app to add to the dock
+Uygulama ve kısayollar|*.exe;*.lnk;*.url|Tüm dosyalar|*.*	Apps and shortcuts|*.exe;*.lnk;*.url|All files|*.*
+Eklenemedi: 	Could not add:
+Yeni pencere aç	New window
+Dock'a sabitle	Pin to dock
+Tüm pencereleri kapat	Close all windows
+Pencereyi kapat	Close window
+Aç	Open
+Uygulamadan tamamen çık	Quit app
+Sola taşı	Move left
+Sağa taşı	Move right
+Dock'tan kaldır	Remove from dock
+Dock ayarları…	Dock settings…
+Uygulama ekle…	Add app…
+Ses ve parlaklık…	Volume and brightness…
+Görev Yöneticisi	Task Manager
+ açılamadı: 	 could not be opened:
+ kapatılamadı: 	 could not be closed:
+Güneşli	Sunny
+Açık hava	Clear
+Parçalı bulutlu	Partly cloudy
+Bulutlu	Cloudy
+Sisli	Foggy
+Çiseleyen yağmur	Drizzle
+Yağmurlu	Rainy
+Karlı	Snowy
+Sağanak	Showers
+Fırtınalı	Stormy
+Uygulama ekle	Add app
+Wi-Fi, Bluetooth, pil ve simgeler	Wi-Fi, Bluetooth, battery and icons
+Gizli simgeler	Hidden icons
+Önizleme	Preview
+Komut İstemi	Command Prompt
+Dosya Gezgini	File Explorer
+Not Defteri	Notepad
+Pil	Battery
+Wi-Fi ağları	Wi-Fi networks
+Bluetooth cihazları	Bluetooth devices
+Güç ve pil	Power and battery
+Bağlı değil	Not connected
+Dil	Language
+Otomatik	Automatic
+Dil değişikliği dock yeniden başlayınca uygulanır.	The language changes after the dock restarts.
+Şimdi yeniden başlat	Restart now
+ · prizde, dolu	 · plugged in, full
+ · prizde	 · plugged in
+ · pilde	 · on battery
