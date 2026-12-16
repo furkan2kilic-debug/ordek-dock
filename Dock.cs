@@ -266,14 +266,30 @@ partial class DockWindow : Window
 
     // ---------- gizli simgeler (Windows'un kendi menusu) ----------
     bool trayWasOpen; DateTime traySeen = DateTime.MinValue;
-    static IntPtr TrayFlyout() { var h = Native.FindWindow("TopLevelWindowForOverflowXamlIsland", null); return h != IntPtr.Zero && Native.IsWindowVisible(h) ? h : IntPtr.Zero; }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowEx(IntPtr p, IntPtr a, string c, string t);
+    static IntPtr TrayFlyout() { var h = IntPtr.Zero; while ((h = FindWindowEx(IntPtr.Zero, h, "TopLevelWindowForOverflowXamlIsland", null)) != IntPtr.Zero) if (Native.IsWindowVisible(h)) return h; return IntPtr.Zero; }
+    // Gorev cubugu otomatik gizliyken Windows icindeki dugmeleri erisilemez yapiyor: gizlemeyi bir an kapatip dugmeye basar, sonra geri acar
     static bool PressChevron()
     {
         var bar = Native.FindWindow("Shell_TrayWnd", null); if (bar == IntPtr.Zero) return false;
-        var e = System.Windows.Automation.AutomationElement.FromHandle(bar).FindFirst(System.Windows.Automation.TreeScope.Descendants,
-            new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.ClassNameProperty, "SystemTray.NormalButton"));
-        if (e == null) return false;
-        ((System.Windows.Automation.InvokePattern)e.GetCurrentPattern(System.Windows.Automation.InvokePattern.Pattern)).Invoke(); return true;
+        int durum = -1; try { durum = CubukDurumu(); } catch (Exception) { }
+        bool otoGizli = durum >= 0 && (durum & 1) != 0;
+        if (otoGizli) CubukDurumuYaz(durum & ~1);
+        try
+        {
+            System.Windows.Automation.AutomationElement e = null;
+            for (int i = 0; i < (otoGizli ? 24 : 1) && e == null; i++)
+            {
+                if (i > 0) System.Threading.Thread.Sleep(50);
+                e = System.Windows.Automation.AutomationElement.FromHandle(bar).FindFirst(System.Windows.Automation.TreeScope.Descendants,
+                    new System.Windows.Automation.PropertyCondition(System.Windows.Automation.AutomationElement.ClassNameProperty, "SystemTray.NormalButton"));
+            }
+            if (e == null) return false;
+            ((System.Windows.Automation.InvokePattern)e.GetCurrentPattern(System.Windows.Automation.InvokePattern.Pattern)).Invoke();
+            if (otoGizli) for (int i = 0; i < 20 && TrayFlyout() == IntPtr.Zero; i++) System.Threading.Thread.Sleep(50);
+            return true;
+        }
+        finally { if (otoGizli) CubukDurumuYaz(durum); }
     }
     async Task OpenTray(FrameworkElement at)
     {
