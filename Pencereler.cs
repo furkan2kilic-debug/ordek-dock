@@ -311,7 +311,59 @@ partial class DockWindow
 static class AnaSes
 {
     [ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] class Sayici { }
-    [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface ISayici { [PreserveSig] int Hepsi(int f, int s, out IntPtr c); [PreserveSig] int Varsayilan(int f, int r, out IAygit d); }
+    [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface ISayici { [PreserveSig] int Hepsi(int f, int s, out IListe c); [PreserveSig] int Varsayilan(int f, int r, out IAygit d); }
+    [ComImport, Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IListe { [PreserveSig] int Sayi(out int n); [PreserveSig] int Oge(int i, out IAygit d); }
+    // Windows'un varsayilan cihaz secimi (Ses ayarlarinin kullandigi arayuz)
+    [ComImport, Guid("870AF99C-171D-4F9E-AF0D-E63DF40C2BC9")] class Politika { }
+    [ComImport, Guid("F8679F50-850A-41CF-9C72-430F290290C8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IPolitika
+    {
+        [PreserveSig] int A(); [PreserveSig] int B(); [PreserveSig] int C(); [PreserveSig] int D(); [PreserveSig] int E(); [PreserveSig] int F(); [PreserveSig] int G(); [PreserveSig] int H(); [PreserveSig] int I(); [PreserveSig] int J();
+        [PreserveSig] int VarsayilanYap([MarshalAs(UnmanagedType.LPWStr)] string id, int rol);
+    }
+
+    // Bicim: 1 hoparlor, 3 kulaklik, 5 mikrofonlu kulaklik (PKEY_AudioEndpoint_FormFactor)
+    public class Aygit { public string Id, Tur = "", Ad = ""; public bool Varsayilan; public int Bicim = -1; public bool Kulaklik { get { if (Bicim == 3 || Bicim == 5) return true; var s = (Tur + " " + Ad).ToLowerInvariant(); return s.Contains("kulak") || s.Contains("head") || s.Contains("earphone") || s.Contains("buds") || s.Contains("airpods"); } } }
+    static int Sayi(Pencereler.IPropertyStore p, string g, uint id)
+    {
+        var k = new Pencereler.PKey { G = new Guid(g), Id = id }; Pencereler.PVar v; if (p.GetValue(ref k, out v) != 0) return -1;
+        int r = v.Vt == 19 ? (int)(v.P.ToInt64() & 0xFFFFFFFF) : -1; Pencereler.PropVariantClear(ref v); return r;
+    }
+    static string Ozellik(Pencereler.IPropertyStore p, string g, uint id)
+    {
+        var k = new Pencereler.PKey { G = new Guid(g), Id = id }; Pencereler.PVar v; if (p.GetValue(ref k, out v) != 0) return "";
+        var s = v.Vt == 31 ? Marshal.PtrToStringUni(v.P) : ""; Pencereler.PropVariantClear(ref v); return s ?? "";
+    }
+    // Bagli (etkin) ses cikislari
+    public static System.Collections.Generic.List<Aygit> Cikislar()
+    {
+        var l = new System.Collections.Generic.List<Aygit>();
+        try
+        {
+            var say = (ISayici)new Sayici(); string vid = null; IAygit va; if (say.Varsayilan(0, 1, out va) == 0 && va != null) va.Kimlik(out vid);
+            IListe liste; if (say.Hepsi(0, 1, out liste) != 0 || liste == null) return l; int n; liste.Sayi(out n);
+            for (int i = 0; i < n; i++)
+            {
+                IAygit a; if (liste.Oge(i, out a) != 0 || a == null) continue; var x = new Aygit(); if (a.Kimlik(out x.Id) != 0) continue;
+                Pencereler.IPropertyStore p; if (a.Ozellik(0, out p) == 0)
+                {
+                    x.Tur = Ozellik(p, "a45c254e-df1c-4efd-8020-67d146a850e0", 2);           // Hoparlor, Kulaklik...
+                    x.Ad = Ozellik(p, "026e516e-b814-414b-83cd-856d6fef4822", 2);            // cihazin adi (Realtek, H2033 Pro...)
+                    if (x.Ad.Length == 0) x.Ad = Ozellik(p, "a45c254e-df1c-4efd-8020-67d146a850e0", 14);
+                    x.Bicim = Sayi(p, "1da5d803-d492-4edd-8c23-e0c0ffee7f0e", 0);
+                }
+                x.Varsayilan = x.Id == vid; l.Add(x);
+            }
+        }
+        catch (Exception) { }
+        return l;
+    }
+    // Uc rolde de (konsol, multimedya, iletisim) varsayilan yapar
+    public static bool VarsayilanYap(string id)
+    {
+        try { var p = (IPolitika)new Politika(); bool ok = true; for (int r = 0; r < 3; r++) ok &= p.VarsayilanYap(id, r) == 0; return ok; }
+        catch (Exception) { return false; }
+    }
     [ComImport, Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IAygit { [PreserveSig] int Ac(ref Guid id, int c, IntPtr p, [MarshalAs(UnmanagedType.IUnknown)] out object o); [PreserveSig] int Ozellik(int m, [MarshalAs(UnmanagedType.Interface)] out Pencereler.IPropertyStore s); [PreserveSig] int Kimlik([MarshalAs(UnmanagedType.LPWStr)] out string s); }
     [ComImport, Guid("5CDF2C82-841E-4546-9722-0CF74078229A"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IDuzey { [PreserveSig] int A(IntPtr p); [PreserveSig] int B(IntPtr p); [PreserveSig] int C(out int n); [PreserveSig] int D(float f, ref Guid g); [PreserveSig] int Yaz(float f, ref Guid g); [PreserveSig] int E(out float f); [PreserveSig] int Oku(out float f); [PreserveSig] int F(uint k, float f, ref Guid g); [PreserveSig] int G(uint k, float f, ref Guid g); [PreserveSig] int H(uint k, out float f); [PreserveSig] int I(uint k, out float f); [PreserveSig] int SessizYaz(int s, ref Guid g); [PreserveSig] int Sessiz(out int s); }
