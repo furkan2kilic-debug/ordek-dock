@@ -62,7 +62,7 @@
 - Clock and date (12/24 h, optional seconds)
 - Weather from Open-Meteo with city search, optional CPU/GPU temperature
 - Volume and brightness buttons
-- A "^" panel with hidden tray icons, Wi-Fi, Bluetooth and battery
+- A "^" panel with hidden tray icons, Wi-Fi, Bluetooth, battery and a sound output picker (speakers, headphones…)
 
 **🏝️ Dynamic island**
 - Sits at the top center of the screen in a notch style: the small state shows weather, clock and battery
@@ -82,7 +82,7 @@
 
 ## Install
 
-1. Download **`OrdekDock-v2.0.1-win-x64.zip`** from the [latest release](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest).
+1. Download **`OrdekDock-v2.0.2-win-x64.zip`** from the [latest release](https://github.com/furkan2kilic-debug/ordek-dock/releases/latest).
 2. Extract it to a folder of your choice (for example `Documents\Ordek Dock`). Settings are saved in that folder.
 3. Run `OrdekDock.exe`. On first run the dock pins the browsers it finds; add more apps by dragging shortcuts onto it.
 
